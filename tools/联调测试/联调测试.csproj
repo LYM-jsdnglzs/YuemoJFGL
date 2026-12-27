@@ -1,0 +1,20 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net8.0-windows</TargetFramework>
+    <UseWPF>true</UseWPF>
+    <UseWindowsForms>true</UseWindowsForms>
+    <ImplicitUsings>disable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <LangVersion>latest</LangVersion>
+    <RootNamespace>联调测试</RootNamespace>
+    <AssemblyName>联调测试</AssemblyName>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\..\src\月末机房管理.Core\月末机房管理.Core.csproj" />
+    <ProjectReference Include="..\..\src\月末机房管理.Teacher\月末机房管理.Teacher.csproj" />
+  </ItemGroup>
+
+</Project>

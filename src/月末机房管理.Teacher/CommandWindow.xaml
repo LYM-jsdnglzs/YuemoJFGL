@@ -1,0 +1,20 @@
+<Window x:Class="月末机房管理.Teacher.CommandWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="远程命令" Height="320" Width="520"
+        WindowStartupLocation="CenterOwner" ResizeMode="NoResize"
+        Background="White" FontFamily="Microsoft YaHei UI">
+    <StackPanel Margin="22">
+        <TextBlock Text="远程命令" FontSize="17" FontWeight="Bold" Foreground="{StaticResource TextBrush}" Margin="0,0,0,6"/>
+        <TextBlock Text="在选中学生机上执行命令（默认通过 cmd.exe /c 执行；以 powershell 开头时使用 PowerShell）。" FontSize="12" Foreground="{StaticResource SubTextBrush}" TextWrapping="Wrap" Margin="0,0,0,10"/>
+        <TextBox x:Name="CommandBox" Height="80" TextWrapping="Wrap" AcceptsReturn="True" VerticalContentAlignment="Top" FontFamily="Consolas" FontSize="13"/>
+        <StackPanel Orientation="Horizontal" Margin="0,10,0,0">
+            <TextBlock Text="超时（秒）" VerticalAlignment="Center" Foreground="{StaticResource SubTextBrush}"/>
+            <TextBox x:Name="TimeoutBox" Text="20" Width="70" Margin="8,0,0,0"/>
+        </StackPanel>
+        <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,16,0,0">
+            <Button Content="取消" Style="{StaticResource GhostButton}" Click="BtnCancel_Click"/>
+            <Button Content="执行" Style="{StaticResource PrimaryButton}" Margin="10,0,0,0" Click="BtnOk_Click"/>
+        </StackPanel>
+    </StackPanel>
+</Window>

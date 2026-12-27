@@ -1,0 +1,14 @@
+C:\Users\Administrator\Desktop\月末机房管理\tools\窗口验证\bin\Debug\net8.0-windows\窗口验证.exe
+C:\Users\Administrator\Desktop\月末机房管理\tools\窗口验证\bin\Debug\net8.0-windows\窗口验证.deps.json
+C:\Users\Administrator\Desktop\月末机房管理\tools\窗口验证\bin\Debug\net8.0-windows\窗口验证.runtimeconfig.json
+C:\Users\Administrator\Desktop\月末机房管理\tools\窗口验证\bin\Debug\net8.0-windows\窗口验证.dll
+C:\Users\Administrator\Desktop\月末机房管理\tools\窗口验证\bin\Debug\net8.0-windows\窗口验证.pdb
+C:\Users\Administrator\Desktop\月末机房管理\tools\窗口验证\obj\Debug\net8.0-windows\窗口验证.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\Administrator\Desktop\月末机房管理\tools\窗口验证\obj\Debug\net8.0-windows\窗口验证.AssemblyInfoInputs.cache
+C:\Users\Administrator\Desktop\月末机房管理\tools\窗口验证\obj\Debug\net8.0-windows\窗口验证.AssemblyInfo.cs
+C:\Users\Administrator\Desktop\月末机房管理\tools\窗口验证\obj\Debug\net8.0-windows\窗口验证.csproj.CoreCompileInputs.cache
+C:\Users\Administrator\Desktop\月末机房管理\tools\窗口验证\obj\Debug\net8.0-windows\窗口验证.dll
+C:\Users\Administrator\Desktop\月末机房管理\tools\窗口验证\obj\Debug\net8.0-windows\refint\窗口验证.dll
+C:\Users\Administrator\Desktop\月末机房管理\tools\窗口验证\obj\Debug\net8.0-windows\窗口验证.pdb
+C:\Users\Administrator\Desktop\月末机房管理\tools\窗口验证\obj\Debug\net8.0-windows\窗口验证.genruntimeconfig.cache
+C:\Users\Administrator\Desktop\月末机房管理\tools\窗口验证\obj\Debug\net8.0-windows\ref\窗口验证.dll

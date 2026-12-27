@@ -1,0 +1,39 @@
+{
+  "runtimeTarget": {
+    "name": ".NETCoreApp,Version=v8.0",
+    "signature": ""
+  },
+  "compilationOptions": {},
+  "targets": {
+    ".NETCoreApp,Version=v8.0": {
+      "月末机房管理-教师端/1.0.0": {
+        "dependencies": {
+          "月末机房管理.Core": "1.0.0"
+        },
+        "runtime": {
+          "月末机房管理-教师端.dll": {}
+        }
+      },
+      "月末机房管理.Core/1.0.0": {
+        "runtime": {
+          "月末机房管理.Core.dll": {
+            "assemblyVersion": "1.0.0.0",
+            "fileVersion": "1.0.0.0"
+          }
+        }
+      }
+    }
+  },
+  "libraries": {
+    "月末机房管理-教师端/1.0.0": {
+      "type": "project",
+      "serviceable": false,
+      "sha512": ""
+    },
+    "月末机房管理.Core/1.0.0": {
+      "type": "project",
+      "serviceable": false,
+      "sha512": ""
+    }
+  }
+}

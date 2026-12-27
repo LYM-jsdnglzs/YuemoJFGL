@@ -1,0 +1,35 @@
+<Window x:Class="月末机房管理.Teacher.TeacherSettingsWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="教师端设置" Height="340" Width="460"
+        WindowStartupLocation="CenterOwner" ResizeMode="NoResize"
+        Background="White" FontFamily="Microsoft YaHei UI">
+    <StackPanel Margin="24">
+        <TextBlock Text="教师端服务设置" FontSize="17" FontWeight="Bold" Foreground="{StaticResource TextBrush}" Margin="0,0,0,14"/>
+        <Grid>
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="110"/>
+                <ColumnDefinition Width="*"/>
+            </Grid.ColumnDefinitions>
+            <Grid.RowDefinitions>
+                <RowDefinition Height="46"/>
+                <RowDefinition Height="46"/>
+                <RowDefinition Height="46"/>
+            </Grid.RowDefinitions>
+            <TextBlock Grid.Row="0" Text="服务端口" VerticalAlignment="Center" Foreground="{StaticResource SubTextBrush}"/>
+            <TextBox Grid.Row="0" Grid.Column="1" x:Name="PortBox" Margin="0,6"/>
+            <TextBlock Grid.Row="1" Text="发现端口" VerticalAlignment="Center" Foreground="{StaticResource SubTextBrush}"/>
+            <TextBox Grid.Row="1" Grid.Column="1" x:Name="DiscoveryBox" Margin="0,6"/>
+            <TextBlock Grid.Row="2" Text="广播通道" VerticalAlignment="Center" Foreground="{StaticResource SubTextBrush}"/>
+            <ComboBox Grid.Row="2" Grid.Column="1" x:Name="BroadcastModeBox" Margin="0,6" VerticalContentAlignment="Center">
+                <ComboBoxItem Content="UDP 组播（推荐，适合 50 台以上）" Tag="multicast"/>
+                <ComboBoxItem Content="TCP 单播（交换机不支持组播时使用）" Tag="unicast"/>
+            </ComboBox>
+        </Grid>
+        <TextBlock Text="修改端口后需要重启教师端程序生效；广播通道在下次开始广播时生效，广播进行中切换会先停止当前广播。" FontSize="12" Foreground="{StaticResource SubTextBrush}" TextWrapping="Wrap" Margin="0,10,0,0"/>
+        <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,18,0,0">
+            <Button Content="取消" Style="{StaticResource GhostButton}" Click="BtnCancel_Click"/>
+            <Button Content="保存" Style="{StaticResource PrimaryButton}" Margin="10,0,0,0" Click="BtnOk_Click"/>
+        </StackPanel>
+    </StackPanel>
+</Window>

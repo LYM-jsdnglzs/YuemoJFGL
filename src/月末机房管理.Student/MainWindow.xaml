@@ -1,0 +1,203 @@
+<Window x:Class="月末机房管理.Student.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="月末机房管理 - 学生端"
+        Height="660" Width="980"
+        WindowStartupLocation="CenterScreen" UseLayoutRounding="True"
+        Background="{StaticResource BgBrush}"
+        FontFamily="Microsoft YaHei UI">
+    <Window.Resources>
+        <Style x:Key="HeaderButton" TargetType="Button" BasedOn="{StaticResource PrimaryButton}">
+            <Setter Property="Background" Value="#245994"/>
+            <Setter Property="BorderBrush" Value="#3B77B8"/>
+            <Setter Property="Foreground" Value="White"/>
+            <Setter Property="Padding" Value="11,5"/>
+            <Setter Property="FontSize" Value="12"/>
+        </Style>
+    </Window.Resources>
+
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="48"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="146"/>
+        </Grid.RowDefinitions>
+
+        <!-- 顶栏：纯色 -->
+        <Border Grid.Row="0" Background="{StaticResource HeaderBrush}">
+            <DockPanel LastChildFill="False">
+                <StackPanel Orientation="Horizontal" DockPanel.Dock="Left" VerticalAlignment="Center" Margin="14,0">
+                    <Border Width="28" Height="28" CornerRadius="3" Background="{StaticResource LogoBrush}">
+                        <TextBlock Text="末" Foreground="White" FontSize="15" FontWeight="Bold" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                    </Border>
+                    <StackPanel Margin="10,0,0,0" VerticalAlignment="Center">
+                        <TextBlock Text="月末机房管理 · 学生端" Foreground="White" FontSize="14" FontWeight="SemiBold"/>
+                        <TextBlock x:Name="StudentInfoText" Foreground="#BFD3EA" FontSize="11"/>
+                    </StackPanel>
+                </StackPanel>
+                <StackPanel Orientation="Horizontal" DockPanel.Dock="Right" VerticalAlignment="Center" Margin="0,0,14,0">
+                    <Border x:Name="StrictBadge" Background="{StaticResource DangerBrush}" CornerRadius="3" Padding="8,3" Margin="0,0,10,0" Visibility="Collapsed" VerticalAlignment="Center">
+                        <TextBlock Text="严格模式" Foreground="White" FontSize="12"/>
+                    </Border>
+                    <Ellipse x:Name="StatusDot" Width="8" Height="8" Fill="#F59E0B" VerticalAlignment="Center"/>
+                    <TextBlock x:Name="StatusText" Foreground="White" FontSize="12" Margin="6,0,14,0" VerticalAlignment="Center" Text="未连接"/>
+                    <Button x:Name="BtnReconnect" Content="重新连接" Style="{StaticResource HeaderButton}" Click="BtnReconnect_Click"/>
+                    <Button x:Name="BtnSettings" Content="设置" Style="{StaticResource HeaderButton}" Margin="6,0,0,0" Click="BtnSettings_Click"/>
+                    <Button x:Name="BtnDanmaku" Content="弹幕" Style="{StaticResource HeaderButton}" Margin="6,0,0,0" Click="BtnDanmaku_Click"/>
+                    <Button x:Name="BtnRaise" Content="举手" Style="{StaticResource PrimaryButton}" Margin="6,0,0,0" Background="#C77700" BorderBrush="#A66300" Click="BtnRaise_Click"/>
+                </StackPanel>
+            </DockPanel>
+        </Border>
+
+        <!-- 主区域 -->
+        <Grid Grid.Row="1" Margin="10,8">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="290"/>
+            </Grid.ColumnDefinitions>
+
+            <!-- 左：屏幕 / 考试 / 作业 -->
+            <Border Grid.Column="0" Background="White" BorderBrush="{StaticResource BorderBrush}" BorderThickness="1" Margin="0,0,8,0">
+                <Grid>
+                    <!-- 待机提示：线框图标 + 克制排版，无大圆徽章与 emoji -->
+                    <StackPanel x:Name="IdlePanel" VerticalAlignment="Center" HorizontalAlignment="Center" MaxWidth="460">
+                        <Path Data="M4,8 L60,8 L60,44 L4,44 Z M24,44 L40,44 M32,44 L32,52 M20,52 L44,52"
+                              Stroke="#94A3B8" StrokeThickness="2" StrokeStartLineCap="Round" StrokeEndLineCap="Round"
+                              Width="64" Height="56" HorizontalAlignment="Center"/>
+                        <TextBlock Text="等待教师端指令" FontSize="18" FontWeight="SemiBold" Foreground="{StaticResource TextBrush}" HorizontalAlignment="Center" Margin="0,18,0,8"/>
+                        <TextBlock Text="教师开始屏幕广播、考试或发布作业时，这里会显示内容" FontSize="12" Foreground="{StaticResource SubTextBrush}" HorizontalAlignment="Center" TextAlignment="Center" TextWrapping="Wrap"/>
+                        <TextBlock Text="保持在线，可随时举手或发送弹幕" FontSize="11" Foreground="{StaticResource MutedBrush}" HorizontalAlignment="Center" Margin="0,14,0,0"/>
+                    </StackPanel>
+
+                    <!-- 屏幕广播由独立的强制全屏窗口显示（BroadcastWindow），这里保留占位提示 -->
+
+                    <!-- 学生演示 -->
+                    <Grid x:Name="DemoPanel" Visibility="Collapsed" Background="#1E293B">
+                        <Image x:Name="DemoImage" Stretch="Uniform" RenderOptions.BitmapScalingMode="HighQuality"/>
+                        <Border HorizontalAlignment="Left" VerticalAlignment="Top" Background="#CC1E293B" Padding="10,5">
+                            <StackPanel Orientation="Horizontal">
+                                <Ellipse Width="7" Height="7" Fill="#4ADE80" VerticalAlignment="Center"/>
+                                <TextBlock x:Name="DemoText" Text="同学演示中" Foreground="White" FontSize="12" Margin="7,0,0,0"/>
+                            </StackPanel>
+                        </Border>
+                    </Grid>
+
+                    <!-- 考试 -->
+                    <Grid x:Name="ExamPanel" Visibility="Collapsed" Background="#FAFBFD">
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="*"/>
+                            <RowDefinition Height="Auto"/>
+                        </Grid.RowDefinitions>
+                        <Border Grid.Row="0" Background="#EDF1F5" Padding="14,9" BorderBrush="{StaticResource BorderBrush}" BorderThickness="0,0,0,1">
+                            <DockPanel>
+                                <TextBlock x:Name="ExamTitleText" FontSize="16" FontWeight="Bold" Foreground="{StaticResource TextBrush}"/>
+                                <TextBlock x:Name="ExamTimerText" DockPanel.Dock="Right" FontSize="15" FontWeight="Bold" Foreground="{StaticResource DangerBrush}" HorizontalAlignment="Right"/>
+                            </DockPanel>
+                        </Border>
+                        <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto" Padding="14,10">
+                            <StackPanel x:Name="ExamQuestionsPanel"/>
+                        </ScrollViewer>
+                        <Border Grid.Row="2" Padding="14,9" BorderBrush="{StaticResource BorderBrush}" BorderThickness="0,1,0,0" Background="White">
+                            <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
+                                <TextBlock x:Name="ExamProgressText" VerticalAlignment="Center" Foreground="{StaticResource SubTextBrush}" Margin="0,0,14,0"/>
+                                <Button Content="提交试卷" Style="{StaticResource PrimaryButton}" Click="BtnSubmitExam_Click"/>
+                            </StackPanel>
+                        </Border>
+                    </Grid>
+
+                    <!-- 作业 -->
+                    <Grid x:Name="HomeworkPanel" Visibility="Collapsed" Background="#FAFBFD">
+                        <StackPanel VerticalAlignment="Center" HorizontalAlignment="Center" MaxWidth="520">
+                            <TextBlock Text="课后作业" FontSize="22" FontWeight="Bold" Foreground="{StaticResource TextBrush}" HorizontalAlignment="Center"/>
+                            <Border Width="36" Height="2" Background="{StaticResource PrimaryBrush}" HorizontalAlignment="Center" Margin="0,12,0,0"/>
+                            <TextBlock x:Name="HomeworkTitleText" FontSize="17" FontWeight="SemiBold" Foreground="{StaticResource TextBrush}" HorizontalAlignment="Center" Margin="0,16,0,8"/>
+                            <TextBlock x:Name="HomeworkDescText" FontSize="13" Foreground="{StaticResource SubTextBrush}" TextWrapping="Wrap" HorizontalAlignment="Center" TextAlignment="Center"/>
+                            <TextBlock x:Name="HomeworkDeadlineText" FontSize="12" Foreground="{StaticResource DangerBrush}" HorizontalAlignment="Center" Margin="0,8,0,0"/>
+                            <Button Content="选择文件并提交作业" Style="{StaticResource PrimaryButton}" Margin="0,20,0,0" Padding="22,9" Click="BtnSubmitHomework_Click"/>
+                            <TextBlock x:Name="HomeworkStatusText" FontSize="12" Foreground="{StaticResource SuccessBrush}" HorizontalAlignment="Center" Margin="0,12,0,0"/>
+                        </StackPanel>
+                    </Grid>
+                </Grid>
+            </Border>
+
+            <!-- 右：状态卡片 -->
+            <ScrollViewer Grid.Column="1" VerticalScrollBarVisibility="Auto">
+                <StackPanel>
+                    <Border Background="White" BorderBrush="{StaticResource BorderBrush}" BorderThickness="1" Padding="14,12">
+                        <StackPanel>
+                            <TextBlock Text="我的状态" FontSize="14" FontWeight="SemiBold" Foreground="{StaticResource TextBrush}" Margin="0,0,0,8"/>
+                            <Border BorderBrush="{StaticResource BorderBrush}" BorderThickness="0,0,0,1"/>
+                            <Grid Margin="0,4,0,0">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="76"/>
+                                    <ColumnDefinition Width="*"/>
+                                </Grid.ColumnDefinitions>
+                                <Grid.RowDefinitions>
+                                    <RowDefinition Height="30"/>
+                                    <RowDefinition Height="30"/>
+                                    <RowDefinition Height="30"/>
+                                    <RowDefinition Height="30"/>
+                                    <RowDefinition Height="30"/>
+                                </Grid.RowDefinitions>
+                                <TextBlock Grid.Row="0" Text="姓名" Foreground="{StaticResource SubTextBrush}"/>
+                                <TextBlock Grid.Row="0" Grid.Column="1" x:Name="NameText" Foreground="{StaticResource TextBrush}" FontWeight="SemiBold"/>
+                                <TextBlock Grid.Row="1" Text="计算机名" Foreground="{StaticResource SubTextBrush}"/>
+                                <TextBlock Grid.Row="1" Grid.Column="1" x:Name="MachineText" Foreground="{StaticResource TextBrush}" FontWeight="SemiBold"/>
+                                <TextBlock Grid.Row="2" Text="分组" Foreground="{StaticResource SubTextBrush}"/>
+                                <TextBlock Grid.Row="2" Grid.Column="1" x:Name="GroupText" Foreground="{StaticResource TextBrush}" FontWeight="SemiBold"/>
+                                <TextBlock Grid.Row="3" Text="屏幕状态" Foreground="{StaticResource SubTextBrush}"/>
+                                <TextBlock Grid.Row="3" Grid.Column="1" x:Name="ScreenStateText" Foreground="{StaticResource SuccessBrush}" FontWeight="SemiBold"/>
+                                <TextBlock Grid.Row="4" Text="上网限制" Foreground="{StaticResource SubTextBrush}"/>
+                                <TextBlock Grid.Row="4" Grid.Column="1" x:Name="InternetText" Foreground="{StaticResource TextBrush}" FontWeight="SemiBold" Text="未限制"/>
+                            </Grid>
+                        </StackPanel>
+                    </Border>
+
+                    <Border x:Name="GroupPanel" Background="White" BorderBrush="{StaticResource BorderBrush}" BorderThickness="1" Padding="14,12" Margin="0,8,0,0" Visibility="Collapsed">
+                        <StackPanel>
+                            <TextBlock x:Name="GroupTitleText" Text="分组讨论" FontSize="14" FontWeight="SemiBold" Foreground="{StaticResource TextBrush}" Margin="0,0,0,8"/>
+                            <Border BorderBrush="{StaticResource BorderBrush}" BorderThickness="0,0,0,1"/>
+                            <TextBlock x:Name="GroupTopicText" FontSize="12" Foreground="{StaticResource SubTextBrush}" TextWrapping="Wrap" Margin="0,8,0,8"/>
+                            <Border Background="#FAFBFD" BorderBrush="{StaticResource BorderBrush}" BorderThickness="1" Height="150">
+                                <ScrollViewer x:Name="GroupChatScroll" VerticalScrollBarVisibility="Auto" Padding="8">
+                                    <TextBlock x:Name="GroupChatText" TextWrapping="Wrap" FontSize="13" Foreground="{StaticResource TextBrush}"/>
+                                </ScrollViewer>
+                            </Border>
+                            <Grid Margin="0,8,0,0">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*"/>
+                                    <ColumnDefinition Width="Auto"/>
+                                </Grid.ColumnDefinitions>
+                                <TextBox x:Name="GroupChatInput" Grid.Column="0" KeyDown="GroupChatInput_KeyDown"/>
+                                <Button Grid.Column="1" Content="发送" Style="{StaticResource PrimaryButton}" Padding="11,6" Margin="6,0,0,0" Click="BtnGroupSend_Click"/>
+                            </Grid>
+                        </StackPanel>
+                    </Border>
+
+                    <Border Background="White" BorderBrush="{StaticResource BorderBrush}" BorderThickness="1" Padding="14,12" Margin="0,8,0,0">
+                        <StackPanel>
+                            <TextBlock Text="接收文件目录" FontSize="14" FontWeight="SemiBold" Foreground="{StaticResource TextBrush}" Margin="0,0,0,8"/>
+                            <Border BorderBrush="{StaticResource BorderBrush}" BorderThickness="0,0,0,1"/>
+                            <Border Background="#FAFBFD" BorderBrush="{StaticResource BorderBrush}" BorderThickness="1" Padding="8,6" Margin="0,10,0,10">
+                                <TextBlock x:Name="ReceiveDirText" FontSize="11" Foreground="{StaticResource SubTextBrush}" TextWrapping="Wrap"/>
+                            </Border>
+                            <Button Content="打开接收目录" Style="{StaticResource GhostButton}" Click="BtnOpenReceiveDir_Click"/>
+                        </StackPanel>
+                    </Border>
+                </StackPanel>
+            </ScrollViewer>
+        </Grid>
+
+        <!-- 日志 -->
+        <Border Grid.Row="2" Background="White" BorderBrush="{StaticResource BorderBrush}" BorderThickness="0,1,0,0" Padding="12,8">
+            <DockPanel>
+                <TextBlock DockPanel.Dock="Top" Text="消息日志" FontWeight="SemiBold" Foreground="{StaticResource TextBrush}"
+                           FontSize="12" Margin="0,0,0,6"/>
+                <TextBox x:Name="LogBox" IsReadOnly="True" BorderThickness="0" Background="Transparent" VerticalScrollBarVisibility="Auto" TextWrapping="Wrap" FontSize="12" Foreground="{StaticResource SubTextBrush}"/>
+            </DockPanel>
+        </Border>
+
+        <!-- 屏幕锁定由独立的强制全屏窗口显示（LockWindow） -->
+    </Grid>
+</Window>

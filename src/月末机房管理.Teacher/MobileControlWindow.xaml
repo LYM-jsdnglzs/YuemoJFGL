@@ -1,0 +1,51 @@
+<Window x:Class="月末机房管理.Teacher.MobileControlWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="手机遥控" Height="520" Width="560"
+        WindowStartupLocation="CenterOwner" ResizeMode="NoResize"
+        Background="White" FontFamily="Microsoft YaHei UI">
+    <StackPanel Margin="24">
+        <TextBlock Text="手机遥控（局域网 Web 控制台）" FontSize="17" FontWeight="Bold" Foreground="{StaticResource TextBrush}"/>
+        <TextBlock TextWrapping="Wrap" FontSize="13" Foreground="{StaticResource SubTextBrush}" Margin="0,8,0,12"
+                   Text="手机连接与教师机相同的 Wi-Fi / 局域网，用浏览器打开下面任意一个地址，即可在手机上查看在线学生、发消息、电子点名、锁定/解锁、开关广播、切换严格模式。首次使用请在教师机防火墙放行该端口。"/>
+        <Border Background="#F1F5F9" CornerRadius="8" Padding="12">
+            <StackPanel>
+                <TextBlock Text="访问地址" FontSize="12" Foreground="{StaticResource SubTextBrush}" Margin="0,0,0,6"/>
+                <ItemsControl x:Name="AddressList">
+                    <ItemsControl.ItemTemplate>
+                        <DataTemplate>
+                            <TextBlock Text="{Binding}" FontSize="16" FontWeight="SemiBold" Foreground="#1D4ED8" Margin="0,2"/>
+                        </DataTemplate>
+                    </ItemsControl.ItemTemplate>
+                </ItemsControl>
+            </StackPanel>
+        </Border>
+
+        <!-- 访问口令：4 位数字 PIN，手机端打开页面后需先输入口令 -->
+        <Border Background="#FFFFFF" BorderBrush="{StaticResource BorderBrush}" BorderThickness="1" Padding="12,10" Margin="0,12,0,0">
+            <StackPanel>
+                <DockPanel LastChildFill="False">
+                    <TextBlock Text="访问口令（4 位数字）" FontSize="12" FontWeight="SemiBold" Foreground="{StaticResource TextBrush}" VerticalAlignment="Center" DockPanel.Dock="Left"/>
+                    <TextBlock x:Name="PinStateText" FontSize="12" Foreground="{StaticResource SubTextBrush}" VerticalAlignment="Center" DockPanel.Dock="Right"/>
+                </DockPanel>
+                <StackPanel Orientation="Horizontal" Margin="0,8,0,0">
+                    <TextBox x:Name="PinBox" Width="120" Height="30" MaxLength="4" VerticalContentAlignment="Center"
+                             FontSize="15" Padding="8,0" BorderBrush="{StaticResource BorderBrush}" BorderThickness="1"
+                             Foreground="{StaticResource TextBrush}" Background="White" InputMethod.IsInputMethodEnabled="False"
+                             TextChanged="PinBox_TextChanged"/>
+                    <Button Content="保存口令" Style="{StaticResource PrimaryButton}" Margin="10,0,0,0" Click="BtnSavePin_Click"/>
+                    <Button Content="清除口令" Style="{StaticResource GhostButton}" Margin="10,0,0,0" Click="BtnClearPin_Click"/>
+                </StackPanel>
+                <TextBlock TextWrapping="Wrap" FontSize="12" Foreground="{StaticResource SubTextBrush}" Margin="0,8,0,0"
+                           Text="设置后，手机打开控制台需先输入该口令；同一来源连续输错 8 次将锁定 5 分钟。留空或清除口令表示不启用校验。"/>
+            </StackPanel>
+        </Border>
+
+        <TextBlock x:Name="StatusText" FontSize="13" Foreground="{StaticResource SubTextBrush}" Margin="0,12,0,0"/>
+        <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,16,0,0">
+            <Button Content="复制地址" Style="{StaticResource PrimaryButton}" Click="BtnCopy_Click"/>
+            <Button x:Name="BtnToggle" Content="停止服务" Style="{StaticResource GhostButton}" Margin="10,0,0,0" Click="BtnToggle_Click"/>
+            <Button Content="关闭" Style="{StaticResource GhostButton}" Margin="10,0,0,0" Click="BtnClose_Click"/>
+        </StackPanel>
+    </StackPanel>
+</Window>

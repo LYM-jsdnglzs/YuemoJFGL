@@ -1,0 +1,77 @@
+<Window x:Class="月末机房管理.Teacher.AnnotationWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="屏幕批注" WindowStyle="None" AllowsTransparency="True" Background="Transparent"
+        Topmost="True" ShowInTaskbar="False" ResizeMode="NoResize"
+        FontFamily="Microsoft YaHei UI" KeyDown="Window_KeyDown">
+    <Window.Resources>
+        <Style x:Key="ToolButton" TargetType="Button">
+            <Setter Property="Background" Value="#334155"/>
+            <Setter Property="Foreground" Value="White"/>
+            <Setter Property="BorderThickness" Value="0"/>
+            <Setter Property="Padding" Value="10,5"/>
+            <Setter Property="FontSize" Value="13"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="Margin" Value="0,0,6,0"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border x:Name="bd" Background="{TemplateBinding Background}" CornerRadius="6" Padding="{TemplateBinding Padding}">
+                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="bd" Property="Opacity" Value="0.82"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+        <Style x:Key="ColorButton" TargetType="Button">
+            <Setter Property="Width" Value="26"/>
+            <Setter Property="Height" Value="26"/>
+            <Setter Property="Margin" Value="0,0,6,0"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="BorderThickness" Value="2"/>
+            <Setter Property="BorderBrush" Value="#64748B"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}"
+                                BorderThickness="{TemplateBinding BorderThickness}" CornerRadius="13"/>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+    </Window.Resources>
+    <Grid>
+        <Canvas x:Name="DrawCanvas" Background="#01FFFFFF"
+                MouseLeftButtonDown="DrawCanvas_MouseLeftButtonDown"
+                MouseMove="DrawCanvas_MouseMove"
+                MouseLeftButtonUp="DrawCanvas_MouseLeftButtonUp"
+                MouseLeave="DrawCanvas_MouseLeave"/>
+        <Border x:Name="Toolbar" HorizontalAlignment="Center" VerticalAlignment="Top" Margin="0,12,0,0"
+                Background="#EE1E293B" CornerRadius="12" Padding="12,8">
+            <WrapPanel MaxWidth="960" Orientation="Horizontal">
+                <Button x:Name="BtnPen" Content="画笔" Style="{StaticResource ToolButton}" Click="BtnTool_Click" Tag="pen"/>
+                <Button x:Name="BtnLine" Content="／ 直线" Style="{StaticResource ToolButton}" Click="BtnTool_Click" Tag="line"/>
+                <Button x:Name="BtnRect" Content="▭ 矩形" Style="{StaticResource ToolButton}" Click="BtnTool_Click" Tag="rect"/>
+                <Border Width="1" Background="#475569" Margin="4,2,10,2"/>
+                <Button x:Name="BtnRed" Background="#EF4444" Style="{StaticResource ColorButton}" Click="BtnColor_Click" Tag="#EF4444"/>
+                <Button x:Name="BtnYellow" Background="#FACC15" Style="{StaticResource ColorButton}" Click="BtnColor_Click" Tag="#FACC15"/>
+                <Button x:Name="BtnBlue" Background="#3B82F6" Style="{StaticResource ColorButton}" Click="BtnColor_Click" Tag="#3B82F6"/>
+                <Button x:Name="BtnGreen" Background="#22C55E" Style="{StaticResource ColorButton}" Click="BtnColor_Click" Tag="#22C55E"/>
+                <Button x:Name="BtnWhite" Background="#FFFFFF" Style="{StaticResource ColorButton}" Click="BtnColor_Click" Tag="#FFFFFF"/>
+                <Border Width="1" Background="#475569" Margin="4,2,10,2"/>
+                <Button x:Name="BtnThin" Content="细" Style="{StaticResource ToolButton}" Click="BtnThickness_Click" Tag="3"/>
+                <Button x:Name="BtnMid" Content="中" Style="{StaticResource ToolButton}" Click="BtnThickness_Click" Tag="6"/>
+                <Button x:Name="BtnThick" Content="粗" Style="{StaticResource ToolButton}" Click="BtnThickness_Click" Tag="11"/>
+                <Border Width="1" Background="#475569" Margin="4,2,10,2"/>
+                <Button x:Name="BtnUndo" Content="↶ 撤销" Style="{StaticResource ToolButton}" Click="BtnUndo_Click"/>
+                <Button x:Name="BtnClear" Content="清空" Style="{StaticResource ToolButton}" Click="BtnClear_Click"/>
+                <Button x:Name="BtnExit" Content="结束批注" Style="{StaticResource ToolButton}" Background="#C62828" Click="BtnExit_Click"/>
+            </WrapPanel>
+        </Border>
+    </Grid>
+</Window>
